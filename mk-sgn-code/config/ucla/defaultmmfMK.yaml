@@ -1,0 +1,52 @@
+work_dir: ./work_dir/ucla/mk-sgn
+feeder: feeders.feeder_nw_ucla.Feeder
+train_feeder_args:
+  data_path: joint
+  label_path: ./data/ucla/train_label.txt
+  nw_ucla_root: ./data/NW-UCLA/all_sqe/
+  repeat: 1
+  debug: False
+
+test_feeder_args:
+  data_path: joint
+  label_path: ./data/ucla/val_label.txt
+  nw_ucla_root: ./data/NW-UCLA/all_sqe/
+  repeat: 1
+  debug: False
+
+model: model.mk_sgn.Model
+joint_teacher_model: model.ctrgcns.Model
+bone_teacher_model: model.ctrgcns.Model
+multi_model: model.ctrgcns.Model
+motion_model: model.ctrgcns.Model
+fusion_model: model.fuse_teacher.densenet_Fusion_module
+model_args:
+  num_class: 10
+  num_point: 20
+  num_person: 1
+  graph: graph.ucla.Graph
+  graph_args:
+    labeling_mode: 'spatial'
+
+weight_decay: 0.0001
+base_lr: 0.1
+lr_decay_rate: 0.1
+step: [35, 55]
+warm_up_epoch: 0
+
+ex_weight_decay: 0.0001
+ex_base_lr: 0.002
+ex_lr_decay_rate: 0.0002
+
+device: [0]
+batch_size: 1
+test_batch_size: 1
+num_epoch: 60
+nesterov: True
+
+gamma1: 1.0
+gamma2: 1.0
+alpha_joint: 0.25
+alpha_bone: 0.25
+alpha_joint_motion: 0.25
+alpha_bone_motion: 0.25
