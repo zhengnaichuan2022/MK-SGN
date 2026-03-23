@@ -10,7 +10,7 @@
 **Abstract (short):** MK-SGN performs skeleton-based action recognition with a **spiking** student network (**SGN**), **Spiking Multimodal Fusion (SMF)**, **Self-Attention Spiking Graph Convolution (SA-SGC)** and **Spiking Temporal Convolution (STC)**, and **knowledge distillation** from pretrained multimodal **CTR-GCN** teachers (soft logits and optional intermediate features via **FTM**). This codebase supports **NTU RGB+D** (60/120-style `.npz` feeders) and **NW-UCLA** (JSON sequences), with a four-stream layout (joint / bone / joint-motion / bone-motion) aligned for training.
 
 <p align="center">
-  <img src="mk-sgn-cdoe/all.jpg" alt="Overview of MK-SGN" width="85%">
+  <img src="mk-sgn-code/all.jpg" alt="Overview of MK-SGN" width="85%">
 </p>
 
 ---
